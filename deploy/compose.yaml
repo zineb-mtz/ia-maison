@@ -1,0 +1,36 @@
+# IA maison — chat interface + gateway, isolated Docker network.
+# FR : IA maison — interface + passerelle, réseau Docker isolé.
+# every value comes from the .env file (never published).
+# FR : Toutes les valeurs viennent du fichier .env (non publié).
+name: ia-maison
+
+services:
+  gateway:
+    image: maximhq/bifrost:${BIFROST_VERSION:?set in .env}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${GATEWAY_HOST_PORT:?}:${GATEWAY_CONTAINER_PORT:?}"
+    environment:
+      BIFROST_SETUP_TOKEN: ${BIFROST_SETUP_TOKEN:?}
+    volumes:
+      - ./data/gateway:/app/data
+
+  ui:
+    image: ghcr.io/open-webui/open-webui:${OPENWEBUI_VERSION:?set in .env}
+    restart: unless-stopped
+    depends_on:
+      - gateway
+    ports:
+      - "127.0.0.1:${UI_HOST_PORT:?}:${UI_CONTAINER_PORT:?}"
+    environment:
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?}
+      OPENAI_API_BASE_URL: http://gateway:${GATEWAY_CONTAINER_PORT:?}/v1
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_SIGNUP: "false"
+      ENABLE_COMMUNITY_SHARING: "false"
+      ENABLE_ADMIN_CHAT_ACCESS: "false"
+      SCARF_NO_ANALYTICS: "true"
+      DO_NOT_TRACK: "true"
+      ANONYMIZED_TELEMETRY: "false"
+    volumes:
+      - ./data/ui:/app/backend/data

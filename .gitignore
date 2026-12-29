@@ -1,0 +1,7 @@
+.env
+**/.env
+data/
+**/data/
+*.log
+*.tgz
+.DS_Store

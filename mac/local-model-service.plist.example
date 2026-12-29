@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- macOS launch service for the local model. Replace OLLAMA_PATH (path to ollama),
+     PRIVATE_NETWORK_ADDRESS (private-network address) and PORT. Never use an all-interfaces address:
+     the model would be reachable from the Wi-Fi.
+     FR : service de démarrage macOS pour le modèle local. Remplacer OLLAMA_PATH,
+     PRIVATE_NETWORK_ADDRESS et PORT. Jamais d'adresse « toutes interfaces » : le modèle serait
+     joignable depuis le Wi-Fi. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>local.ia-maison.model</string>
+  <key>ProgramArguments</key>
+  <array><string>OLLAMA_PATH</string><string>serve</string></array>
+  <key>EnvironmentVariables</key>
+  <dict><key>OLLAMA_HOST</key><string>PRIVATE_NETWORK_ADDRESS:PORT</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+</dict></plist>
