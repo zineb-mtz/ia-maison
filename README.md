@@ -95,26 +95,6 @@ Values (versions, ports, addresses) are deliberately absent: they are set in a l
 
    To roll back: `launchctl unload`, then delete the file.
 
-## Pitfalls we hit
-
-| Symptom | Real cause | Fix |
-|---|---|---|
-| The gateway restarts in a loop ("not writable") | The mounted folder is not owned by the container's user | Give the folder to the user the image expects |
-| Containers resolve no names | **The NAS firewall was blocking all outbound traffic from Docker networks**: it was not DNS | Allow rule for the project's network, placed before the deny rule |
-| Changing the DNS server in compose changes nothing | Same cause: nothing was getting out | First `ping` an IP address from inside a container |
-| The NAS cannot reach the local computer | Devices on two VPN accounts; a shared device is quarantined (it cannot initiate connections) | Cross-sharing + outbound VPN connections enabled on the NAS |
-| The local model does not answer the NAS | Service stopped with the terminal, or started by the app on loopback | Dedicated launch service + binary allowed in the firewall |
-| Many tokens for few questions | Titles, tags and suggestions generated in the background | Local task model, or tasks disabled |
-
-### VPN access rules
-
-When the NAS and the local computer belong to two different VPN accounts, each is shared with the other. Allow only two flows:
-
-- household devices → NAS, on the published ports only;
-- NAS → local computer, on the model's port only.
-
-Method: back up the existing policy, validate the NAS → computer flow **before** restricting, then replace the "everything to everything" rule and test again immediately. Across two accounts, which policy applies is not always obvious: only testing settles it.
-
 ## Roadmap
 
 - [ ] Tighten VPN access rules between the two accounts
