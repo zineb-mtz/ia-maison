@@ -96,26 +96,6 @@ Les valeurs (versions, ports, adresses) sont volontairement absentes : elles se 
 
    Retour arrière : `launchctl unload`, puis supprimer le fichier.
 
-## Pièges rencontrés
-
-| Symptôme | Cause réelle | Solution |
-|---|---|---|
-| La passerelle redémarre en boucle (« not writable ») | Le dossier monté n'appartient pas à l'utilisateur du conteneur | Donner le dossier à l'utilisateur prévu par l'image |
-| Les conteneurs ne résolvent aucun nom | **Le pare-feu du NAS bloquait tout trafic sortant des réseaux Docker** : ce n'était pas le DNS | Règle d'autorisation pour le réseau du projet, placée avant la règle de refus |
-| Changer de serveur DNS dans compose ne change rien | Même cause : rien ne sortait | Tester d'abord un `ping` vers une adresse IP depuis un conteneur |
-| Le NAS ne joint pas le poste local | Appareils sur deux comptes VPN ; un appareil partagé est en quarantaine (il ne peut pas initier de connexion) | Partage croisé + connexions sortantes du VPN activées sur le NAS |
-| Le modèle local ne répond pas au NAS | Service arrêté avec le terminal, ou lancé par l'application sur la boucle locale | Service de démarrage dédié + binaire autorisé dans le pare-feu |
-| Beaucoup de jetons pour peu de questions | Titres, étiquettes et suggestions générés en arrière-plan | Modèle de tâches local, ou tâches désactivées |
-
-### Règles d'accès du VPN
-
-Quand le NAS et le poste local appartiennent à deux comptes VPN différents, chacun est partagé vers l'autre. N'autoriser que deux flux :
-
-- appareils du foyer → NAS, sur les seuls ports publiés ;
-- NAS → poste local, sur le seul port du modèle.
-
-Méthode : sauvegarder la politique existante, valider le flux NAS → poste **avant** de restreindre, puis remplacer la règle « tout vers tout » et retester immédiatement. Entre deux comptes, la politique qui s'applique n'est pas toujours évidente : seul le test fait foi.
-
 ## Feuille de route
 
 - [ ] Resserrer les règles d'accès du VPN entre les deux comptes
